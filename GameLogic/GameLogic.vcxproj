@@ -186,7 +186,7 @@
     <ClInclude Include="inc\Utils\PlayerUtils.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="inc\GameConfigFactory.cpp" />
+    <ClCompile Include="src\Utils\GameConfigFactory.cpp" />
     <ClCompile Include="src\GameServiceFactory.cpp" />
     <ClCompile Include="src\GameService.cpp" />
     <ClCompile Include="src\pch.cpp">

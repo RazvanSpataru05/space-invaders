@@ -125,8 +125,8 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="inc\GameConfigFactory.cpp">
-      <Filter>src</Filter>
+    <ClCompile Include="src\Utils\GameConfigFactory.cpp">
+      <Filter>src\Utils</Filter>
     </ClCompile>
     <ClCompile Include="src\GameService.cpp">
       <Filter>src</Filter>

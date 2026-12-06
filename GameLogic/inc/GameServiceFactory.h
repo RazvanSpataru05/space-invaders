@@ -11,7 +11,6 @@ class GameServiceFactory
 public:
 	static std::unique_ptr<GameLogic::IGameService> CreateGameService() noexcept;
 
-
 private:
 
 };

@@ -6,16 +6,14 @@ GameService::GameService() :
 	m_generator{ std::random_device{}() },
 	m_progress{ GameLogic::GameProgress(m_config) },
 	m_gameState{ GameLogic::GameState::PLAYING }
-{
-}
+{}
 
 GameService::GameService(GameLogic::GameConfig config, uint32_t seed) :
 	m_config{ std::move(config) },
 	m_progress{ m_config },
 	m_gameState{ GameLogic::GameState::PLAYING },
 	m_generator{ seed }
-{
-}
+{}
 
 void GameService::Subscribe(GameLogic::IGameEventObserver* observer)
 {
@@ -298,7 +296,7 @@ void GameService::UpdateProjectiles(float deltaTime)
 	for (auto& projectile : m_entities.playerProjectiles)
 	{
 		GameLogic::Utils::UpdateProjectilesPosition(projectile, deltaTime);
-	} 
+	}
 
 	for (auto& projectile : m_entities.enemyProjectiles)
 	{
@@ -329,12 +327,12 @@ void GameService::UpdateActivePowerUpsDuration(float deltaTime)
 		case GameLogic::PowerUpType::RAPID_FIRE: m_progress.fireRateMultiplier = 2.0f; break;
 		case GameLogic::PowerUpType::MULTI_SHOT: m_progress.multiShot = true; break;
 		}
- 	}
+	}
 
 	std::erase_if(m_entities.activePowerUps, [](const GameLogic::ActivePowerUp p)
 		{
 
-		return p.duration <= 0.0f;
+			return p.duration <= 0.0f;
 		});
 }
 
@@ -362,7 +360,7 @@ void GameService::UpdateBossPosition(float deltaTime)
 		m_entities.boss->ChangeDirection();
 		m_entities.boss->position.y += m_config.bossDropDistance;
 	}
-	
+
 	const float speed = m_config.bossMovementSpeed * std::min(3.0f, (static_cast<float>(m_config.bossEnemyHealth) / static_cast<float>(m_entities.boss->health)));
 	m_entities.boss->position.x += (speed * m_entities.boss->direction * deltaTime);
 }
@@ -641,11 +639,13 @@ void GameService::CheckEnemyProjectilesCollisions()
 
 void GameService::CheckPlayerPowerUpCollisions()
 {
-	const Bounds playerBounds = GetBounds(m_entities.player.position, GameLogic::Utils::Constants::SHIP_WIDTH);
+	using namespace GameLogic;
 
-	std::erase_if(m_entities.powerUpPickups, [&](const GameLogic::PowerUpPickup& powerUp)
+	const Bounds playerBounds = GetBounds(m_entities.player.position, Utils::Constants::SHIP_WIDTH);
+
+	std::erase_if(m_entities.powerUpPickups, [&](const PowerUpPickup& powerUp)
 		{
-			const Bounds powerUpBounds = GetBounds(powerUp.position, GameLogic::Utils::Constants::POWER_UP_WIDTH);
+			const Bounds powerUpBounds = GetBounds(powerUp.position, Utils::Constants::POWER_UP_WIDTH);
 			if (!playerBounds.Overlaps(powerUpBounds)) return false;
 
 			ActivatePowerUp(powerUp.type);
@@ -715,7 +715,7 @@ void GameService::SpawnEnemyProjectile() noexcept
 	{
 		auto rd = result.value();
 		const size_t index = rd(m_generator);
-		
+
 		const float x = m_entities.enemies[index].position.x;
 		const float y = m_entities.enemies[index].position.y;
 

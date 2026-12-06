@@ -17,7 +17,6 @@
 #include <random>
 #include <cstdint>
 
-
 class GameService final : public GameLogic::IGameService
 {
 public:

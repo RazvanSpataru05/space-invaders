@@ -15,8 +15,6 @@ namespace GameLogic::Utils
 
 	Bounds GetWallCellBounds(const WallState& wall, size_t row, size_t col);
 
-	// Calls cellAction(row, col, cellBounds) for every intact cell of the wall.
-	// Stops as soon as cellAction returns true and reports whether that happened.
 	template <typename CellAction>
 	bool ForEachIntactWallCell(const WallState& wall, CellAction&& cellAction)
 	{

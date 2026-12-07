@@ -51,9 +51,8 @@ namespace GameLogic
 		[[nodiscard]] std::span<const WallState>		GetWallsState()				const noexcept override;
 
 	private:
-		// True once the start cooldown is over and the game is running
+
 		[[nodiscard]] bool IsGameplayActive() const noexcept;
-		// True when the player is allowed to move and shoot
 		[[nodiscard]] bool CanPlayerAct() const noexcept;
 
 		void InitializeWalls();
@@ -81,7 +80,7 @@ namespace GameLogic
 		void SpawnPowerUpPickup(Vector2 position) noexcept;
 		void SpawnEnemyProjectile() noexcept;
 		void SpawnBossProjectile() noexcept;
-		// Fires one projectile below the shooter's centre and, for a triple shot, one below each of its sides
+
 		void SpawnEnemyVolley(Vector2 shooterPosition, float shooterWidth, bool isTripleShot);
 		void SpawnPlayerProjectile(Vector2 position);
 

@@ -33,7 +33,6 @@ namespace GameLogic
         virtual void Resume() noexcept = 0;
         virtual void Reset() noexcept = 0;
 
-        // Chooses the level used by the next StartLevel(); returns false (and changes nothing) if it does not exist
         virtual bool SelectLevel(size_t level) noexcept = 0;
 
         [[nodiscard]] virtual bool HasNextLevel()                                             const noexcept = 0;
@@ -44,7 +43,7 @@ namespace GameLogic
         [[nodiscard]] virtual PlayerState GetPlayerState()                                    const noexcept = 0;
         [[nodiscard]] virtual const std::optional<BossState>& GetBossState()                  const noexcept = 0;
         [[nodiscard]] virtual const std::optional<UFOState>& GetUFOState()                    const noexcept = 0;
-        // Distance between the UFO and the screen edge it exits through; empty when there is no UFO
+
         [[nodiscard]] virtual std::optional<float> GetUFODistanceToExit()                     const noexcept = 0;
         [[nodiscard]] virtual std::span<const EnemyState> GetEnemiesState()                   const noexcept = 0;
         [[nodiscard]] virtual std::span<const ProjectileState> GetPlayerProjectilesState()    const noexcept = 0;

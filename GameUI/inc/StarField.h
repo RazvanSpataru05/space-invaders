@@ -16,7 +16,6 @@ private:
     void ResetStar(Star& star, bool anywhereOnScreen) const;
 
 private:
-
     std::vector<Star> m_stars;
     int m_width{};
     int m_height{};

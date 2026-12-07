@@ -1,13 +1,13 @@
 #pragma once
 
 #include "Structs/ActivePowerUp.h"
-#include "Structs/EnemyState.h"
-#include "Structs/PlayerState.h"
-#include "Structs/ProjectileState.h"
-#include "Structs/PowerUpPickup.h"
-#include "Structs/UFOState.h"
-#include "Structs/BossState.h"
-#include "Structs/WallState.h"
+#include "API/Structs/EnemyState.h"
+#include "API/Structs/PlayerState.h"
+#include "API/Structs/ProjectileState.h"
+#include "API/Structs/PowerUpPickup.h"
+#include "API/Structs/UFOState.h"
+#include "API/Structs/BossState.h"
+#include "API/Structs/WallState.h"
 
 #include "Utils/Constants.h"
 

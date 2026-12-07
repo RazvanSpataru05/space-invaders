@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "API/Structs/GameEntities.h"
+#include "Structs/GameEntities.h"
 #include "Utils/Constants.h"
 
 namespace Constants = GameLogic::Utils::Constants;

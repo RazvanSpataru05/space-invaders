@@ -1,77 +1,12 @@
 #pragma once
 
-#include "API/Structs/GameConfig.h"
+#include "Structs/GameConfig.h"
 
-#include "Utils/EnemyUtils.h"
-	
-#include "nlohmann/json.hpp"
-
-#include <fstream>
-#include <format>
 #include <filesystem>
-
-using json = nlohmann::json;
 
 namespace GameLogic
 {
-	namespace
-	{
-		constexpr std::string_view LEVELS_DIR = "Assets/Levels";
-		constexpr std::array<std::string_view, 3> LEVEL_FILES
-		{
-			"level1.json", "level2.json", "level3.json"
-		};
-
-		void LoadLevels(GameConfig& gameConfig)
-		{
-
-			for (size_t i = 0; i < gameConfig.levels.size(); ++i)
-			{
-				LevelConfig level{};
-
-				const std::filesystem::path path = std::filesystem::path{ LEVELS_DIR } / LEVEL_FILES[i];
-				std::ifstream levelFile(path);
-
-				if (!levelFile.is_open())
-				{
-					throw std::runtime_error(std::format("Could not open {} file", LEVEL_FILES[i]));
-				}
-
-				json data;
-				try
-				{
-					data = json::parse(levelFile);
-				}
-				catch(json::parse_error& e)
-				{
-					throw std::runtime_error(std::format("Parse error: {}", e.what()));
-				}
-
-				level.hasBoss = data["hasBoss"];
-
-				for (const auto& enemy : data["enemies"])
-				{
-					EnemyConfig config;
-
-					config.position.x = enemy["position"]["x"];
-					config.position.y = enemy["position"]["y"];
-
-					const std::string type = enemy["type"];
-
-					if (type == "NORMAL")		config.type = EnemyType::NORMAL;
-					else if (type == "ARMORED")	config.type = EnemyType::ARMORED;
-					else if (type == "SHOOTER")	config.type = EnemyType::SHOOTER;
-					else						config.type = EnemyType::NORMAL;
-
-					config.health = Utils::GetEnemyHealth(config.type, gameConfig);
-					level.enemies.emplace_back(config);
-				}
-				gameConfig.levels[i] = std::move(level);
-
-				levelFile.close();
-			}
-		}
-	}
-
-	GameConfig CreateDefaultConfig();
+	// Builds the default game settings and loads level1.json .. levelN.json from levelsDirectory.
+	// Throws std::runtime_error if a level file is missing or is not valid JSON.
+	GameConfig CreateDefaultConfig(const std::filesystem::path& levelsDirectory);
 }

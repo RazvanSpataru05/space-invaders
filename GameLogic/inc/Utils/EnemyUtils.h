@@ -1,11 +1,11 @@
 #pragma once
 
-#include "API/Structs/GameProgress.h"
-#include "API/Structs/GameConfig.h"
+#include "Structs/GameProgress.h"
+#include "Structs/GameConfig.h"
 
-#include "Enums/EnemyType.h"
+#include "API/Enums/EnemyType.h"
 
-#include "Structs/EnemyState.h"
+#include "API/Structs/EnemyState.h"
 #include "Structs/Bounds.h"
 
 #include "Utils/Constants.h"
@@ -33,8 +33,4 @@ namespace GameLogic::Utils
 
 	std::optional<std::uniform_int_distribution<size_t>> GetUniformEnemyDistribution(int max);
 
-	bool AABBCollision(float xStartObj, float xEndObj, float yStartObj, float yEndObj,
-		float xProj, float yProj);
-
-	bool IsValidIndex(size_t row, size_t col, size_t rowCount, size_t colCount);
 }

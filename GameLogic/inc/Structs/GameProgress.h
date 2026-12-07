@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Enums/EnemyType.h"
+#include "API/Enums/EnemyType.h"
 
-#include "API/Structs/GameConfig.h"
+#include "Structs/GameConfig.h"
 
 #include "Utils/Constants.h"
 
@@ -20,7 +20,7 @@ namespace GameLogic
 
         float enemyDirection{};
         float baseEnemySpeed{};
-        float dropDistance{};
+        float enemyDropSpeed{};
 
         float fireRateMultiplier{ 1.0f};
 
@@ -34,7 +34,7 @@ namespace GameLogic
         {
             enemyDirection = Utils::Constants::INITIAL_ENEMY_DIRECTION;
             baseEnemySpeed = config.enemyMovementSpeed;
-            dropDistance = config.enemyDropDistance;
+            enemyDropSpeed = config.enemyDropSpeed;
         }
 
         void ChangeDirection()
@@ -46,7 +46,7 @@ namespace GameLogic
         {
             enemyDirection = Utils::Constants::INITIAL_ENEMY_DIRECTION;
             baseEnemySpeed = config.enemyMovementSpeed;
-            dropDistance = config.enemyDropDistance;
+            enemyDropSpeed = config.enemyDropSpeed;
 
             projectileCount = 0u;
             score = 0u;

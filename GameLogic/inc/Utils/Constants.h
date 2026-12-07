@@ -12,7 +12,8 @@ namespace GameLogic::Utils::Constants
 {
 	inline constexpr float INITIAL_ENEMY_DIRECTION{ 1.0f }; // 1: enemies move to right, -1: enemies move to the left
 
-	inline constexpr int TWO_ROWS_COUNT{ 12 };
+	// Only the enemies of the two bottom rows (6 per row) are allowed to shoot
+	inline constexpr int BOTTOM_ROWS_ENEMY_COUNT{ 12 };
 
 	inline constexpr float WIDTH_OFFSET{ 40.0f };
 
@@ -43,8 +44,14 @@ namespace GameLogic::Utils::Constants
 	inline const Vector2 UFO_RIGHT_SPAWN_POSITION{ 960.0f, 75.0f };
 	inline const Vector2 FIRST_WALL_POSITION{ 80.0f, 560.0f };
 
-	inline const float UFO_WARNING_TIME{ 3.0f };
-	inline const float UFO_LEAVING_DISTANCE{ 150.0f };
+	// Score given by the UFO, picked in order on every hit
+	inline constexpr std::array<uint16_t, 16> UFO_SCORES
+	{
+		100, 50, 50, 100,
+		150, 100, 100, 50,
+		300, 100, 100, 100,
+		50, 150, 100, 50
+	};
 
 	inline const Vector2 BOSS_SPAWN_POSITION{ 405.0f, -125.0f };
 	inline const Vector2 BOSS_DESIRED_LOCATION{ 405.0f, 80.0f };

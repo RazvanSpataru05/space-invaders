@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/EnemyState.h"
+#include "API/Structs/EnemyState.h"
 
 TEST(EnemyStateTests, ConstructorSetsAllFields)
 {

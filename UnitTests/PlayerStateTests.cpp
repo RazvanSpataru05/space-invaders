@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/PlayerState.h"
+#include "API/Structs/PlayerState.h"
 
 class PlayerStateTests : public ::testing::Test
 {

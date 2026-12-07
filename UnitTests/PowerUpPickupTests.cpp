@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/PowerUpPickup.h"
+#include "API/Structs/PowerUpPickup.h"
 
 TEST(PowerUpPickupTests, ConstructorSetsAllFields)
 {

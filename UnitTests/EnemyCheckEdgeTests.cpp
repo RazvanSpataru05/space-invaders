@@ -2,7 +2,7 @@
 #include "Utils/EnemyUtils.h"
 #include "Utils/Constants.h"
 
-namespace Components = GameLogic::Utils::Constants;
+namespace Constants = GameLogic::Utils::Constants;
 namespace Utils = GameLogic::Utils;
 
 class CheckEdgeTests : public ::testing::Test
@@ -13,8 +13,8 @@ protected:
 		return GameLogic::EnemyState{ GameLogic::Vector2{ x, 100.0f }, 100, GameLogic::EnemyType::NORMAL };
 	}
 
-	static constexpr float leftLimit = Components::WIDTH_OFFSET;
-	static constexpr float rightLimit = Components::SCREEN_WIDTH - Components::WIDTH_OFFSET - Components::SHIP_WIDTH;
+	static constexpr float leftLimit = Constants::WIDTH_OFFSET;
+	static constexpr float rightLimit = Constants::SCREEN_WIDTH - Constants::WIDTH_OFFSET - Constants::SHIP_WIDTH;
 };
 
 TEST_F(CheckEdgeTests, DetectsLeftEdgeWhenMovingLeftPastLimit)
@@ -55,6 +55,6 @@ TEST_F(CheckEdgeTests, IgnoresBothEdgesWhenNotMoving)
 
 TEST_F(CheckEdgeTests, DoesNotDetectEdgeInTheMiddleOfTheScreen)
 {
-	EXPECT_FALSE(Utils::CheckEdge(EnemyAt(Components::SCREEN_WIDTH / 2.0f), 1.0f));
-	EXPECT_FALSE(Utils::CheckEdge(EnemyAt(Components::SCREEN_WIDTH / 2.0f), -1.0f));
+	EXPECT_FALSE(Utils::CheckEdge(EnemyAt(Constants::SCREEN_WIDTH / 2.0f), 1.0f));
+	EXPECT_FALSE(Utils::CheckEdge(EnemyAt(Constants::SCREEN_WIDTH / 2.0f), -1.0f));
 }

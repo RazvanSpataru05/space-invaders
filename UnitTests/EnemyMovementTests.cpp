@@ -13,7 +13,7 @@ protected:
 	void SetUp() override
 	{
 		progress.baseEnemySpeed = 60.0f;
-		progress.dropDistance = 150.0f;
+		progress.enemyDropSpeed = 150.0f;
 		progress.enemyDirection = 1.0f;
 	}
 };

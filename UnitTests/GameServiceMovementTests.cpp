@@ -11,7 +11,7 @@ TEST_F(GameServiceMovementTests, MovePlayerLeftMovesBySpeed)
 
 	service->MovePlayer(GameLogic::Direction::LEFT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x - 4.0f);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x - 4.0f);
 }
 
 TEST_F(GameServiceMovementTests, MovePlayerRightMovesBySpeed)
@@ -21,7 +21,7 @@ TEST_F(GameServiceMovementTests, MovePlayerRightMovesBySpeed)
 
 	service->MovePlayer(GameLogic::Direction::RIGHT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x + 4.0f);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x + 4.0f);
 }
 
 TEST_F(GameServiceMovementTests, MovePlayerDoesNotChangeHeight)
@@ -31,7 +31,7 @@ TEST_F(GameServiceMovementTests, MovePlayerDoesNotChangeHeight)
 
 	service->MovePlayer(GameLogic::Direction::RIGHT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.y, C::PLAYER_SPAWN_POSITION.y);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.y, Constants::PLAYER_SPAWN_POSITION.y);
 }
 
 TEST_F(GameServiceMovementTests, PlayerStopsAtLeftLimit)
@@ -41,7 +41,7 @@ TEST_F(GameServiceMovementTests, PlayerStopsAtLeftLimit)
 
 	for (int i = 0; i < 500; ++i) service->MovePlayer(GameLogic::Direction::LEFT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::WIDTH_OFFSET);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::WIDTH_OFFSET);
 }
 
 TEST_F(GameServiceMovementTests, PlayerStopsAtRightLimit)
@@ -52,7 +52,7 @@ TEST_F(GameServiceMovementTests, PlayerStopsAtRightLimit)
 	for (int i = 0; i < 500; ++i) service->MovePlayer(GameLogic::Direction::RIGHT);
 
 	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x,
-		C::SCREEN_WIDTH - C::WIDTH_OFFSET - C::SHIP_WIDTH);
+		Constants::SCREEN_WIDTH - Constants::WIDTH_OFFSET - Constants::SHIP_WIDTH);
 }
 
 TEST_F(GameServiceMovementTests, PlayerCannotMoveDuringStartCooldown)
@@ -63,7 +63,7 @@ TEST_F(GameServiceMovementTests, PlayerCannotMoveDuringStartCooldown)
 
 	service->MovePlayer(GameLogic::Direction::RIGHT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x);
 }
 
 TEST_F(GameServiceMovementTests, PlayerCanMoveAfterStartCooldown)
@@ -75,5 +75,5 @@ TEST_F(GameServiceMovementTests, PlayerCanMoveAfterStartCooldown)
 	service->Update(2.0f);
 	service->MovePlayer(GameLogic::Direction::RIGHT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x + 4.0f);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x + 4.0f);
 }

@@ -13,8 +13,8 @@ TEST_F(GameServiceShootTests, ShootCreatesProjectileFromTheMiddleOfTheShip)
 
 	const auto projectiles = service->GetPlayerProjectilesState();
 	ASSERT_EQ(projectiles.size(), 1u);
-	EXPECT_FLOAT_EQ(projectiles[0].position.x, C::PLAYER_SPAWN_POSITION.x + C::SHIP_WIDTH * 0.5f);
-	EXPECT_FLOAT_EQ(projectiles[0].position.y, C::PLAYER_SPAWN_POSITION.y);
+	EXPECT_FLOAT_EQ(projectiles[0].position.x, Constants::PLAYER_SPAWN_POSITION.x + Constants::SHIP_WIDTH * 0.5f);
+	EXPECT_FLOAT_EQ(projectiles[0].position.y, Constants::PLAYER_SPAWN_POSITION.y);
 	EXPECT_FLOAT_EQ(projectiles[0].velocity, -400.0f);
 	EXPECT_EQ(projectiles[0].damage, 50u);
 }
@@ -63,7 +63,7 @@ TEST_F(GameServiceShootTests, PlayerProjectileMovesUpEachFrame)
 	service->Update(kFrame);
 
 	ASSERT_EQ(service->GetPlayerProjectilesState().size(), 1u);
-	EXPECT_FLOAT_EQ(service->GetPlayerProjectilesState()[0].position.y, C::PLAYER_SPAWN_POSITION.y - 40.0f);
+	EXPECT_FLOAT_EQ(service->GetPlayerProjectilesState()[0].position.y, Constants::PLAYER_SPAWN_POSITION.y - 40.0f);
 }
 
 TEST_F(GameServiceShootTests, PlayerProjectileIsRemovedAfterLeavingTheScreen)

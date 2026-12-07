@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Enums/EnemyType.h"
+#include "API/Enums/EnemyType.h"
 
 #include "API/Structs/Vector2.h"
 

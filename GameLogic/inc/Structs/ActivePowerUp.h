@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Enums/PowerUpType.h"
+#include "API/Enums/PowerUpType.h"
 
 namespace GameLogic
 {

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/WallState.h"
+#include "API/Structs/WallState.h"
 #include "Utils/Constants.h"
 
 #include <algorithm>

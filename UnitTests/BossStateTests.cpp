@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/BossState.h"
+#include "API/Structs/BossState.h"
 
 class BossStateTests : public ::testing::Test
 {

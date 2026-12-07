@@ -1,9 +1,9 @@
 #include "pch.h"
-#include "Utils/PlayerUtils.h"
+#include "Utils/ProjectileUtils.h"
 
 namespace Utils = GameLogic::Utils;
 
-class UpdateProjectilesPositionTests : public ::testing::Test
+class UpdateProjectilePositionTests : public ::testing::Test
 {
 protected:
 	static GameLogic::ProjectileState ProjectileWithVelocity(float velocity)
@@ -12,38 +12,38 @@ protected:
 	}
 };
 
-TEST_F(UpdateProjectilesPositionTests, MovesUpWhenVelocityIsNegative)
+TEST_F(UpdateProjectilePositionTests, MovesUpWhenVelocityIsNegative)
 {
 	auto projectile = ProjectileWithVelocity(-400.0f);
 
-	Utils::UpdateProjectilesPosition(projectile, 0.5f);
+	Utils::UpdateProjectilePosition(projectile, 0.5f);
 
 	EXPECT_FLOAT_EQ(projectile.position.y, 400.0f);
 }
 
-TEST_F(UpdateProjectilesPositionTests, MovesDownWhenVelocityIsPositive)
+TEST_F(UpdateProjectilePositionTests, MovesDownWhenVelocityIsPositive)
 {
 	auto projectile = ProjectileWithVelocity(400.0f);
 
-	Utils::UpdateProjectilesPosition(projectile, 0.5f);
+	Utils::UpdateProjectilePosition(projectile, 0.5f);
 
 	EXPECT_FLOAT_EQ(projectile.position.y, 800.0f);
 }
 
-TEST_F(UpdateProjectilesPositionTests, DoesNotChangeX)
+TEST_F(UpdateProjectilePositionTests, DoesNotChangeX)
 {
 	auto projectile = ProjectileWithVelocity(-400.0f);
 
-	Utils::UpdateProjectilesPosition(projectile, 0.5f);
+	Utils::UpdateProjectilePosition(projectile, 0.5f);
 
 	EXPECT_FLOAT_EQ(projectile.position.x, 300.0f);
 }
 
-TEST_F(UpdateProjectilesPositionTests, DoesNotMoveWhenNoTimePassed)
+TEST_F(UpdateProjectilePositionTests, DoesNotMoveWhenNoTimePassed)
 {
 	auto projectile = ProjectileWithVelocity(-400.0f);
 
-	Utils::UpdateProjectilesPosition(projectile, 0.0f);
+	Utils::UpdateProjectilePosition(projectile, 0.0f);
 
 	EXPECT_FLOAT_EQ(projectile.position.y, 600.0f);
 }

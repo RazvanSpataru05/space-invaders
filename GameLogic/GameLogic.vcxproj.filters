@@ -2,146 +2,158 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="inc">
-      <UniqueIdentifier>{b84b44c7-df32-47ab-8c2b-56e9406d8656}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src">
-      <UniqueIdentifier>{ca75c68e-8f97-499f-9f71-b1f541a86bcd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="inc\Enums">
-      <UniqueIdentifier>{f1c3666b-f76a-471c-8b21-d8c21a8c9d19}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="inc\Structs">
-      <UniqueIdentifier>{789e332b-ab69-4636-9342-132fb10b8a31}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="inc\Utils">
-      <UniqueIdentifier>{5ab3a07c-eeb7-47a2-85ca-a88656d73676}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\Utils">
-      <UniqueIdentifier>{89bbc331-4412-450a-b094-0a5ca397c97e}</UniqueIdentifier>
+      <UniqueIdentifier>{421f3a04-16aa-5704-9f2c-0c454399d330}</UniqueIdentifier>
     </Filter>
     <Filter Include="inc\API">
-      <UniqueIdentifier>{132de78d-172c-47eb-8ad8-511a52377c65}</UniqueIdentifier>
+      <UniqueIdentifier>{7fca8e56-8bfd-50cf-b5e0-d53c66b3afa4}</UniqueIdentifier>
     </Filter>
     <Filter Include="inc\API\Enums">
-      <UniqueIdentifier>{1a5168bf-65c0-4938-94d3-8c471f5b86ed}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="inc\API\Structs">
-      <UniqueIdentifier>{ea6de071-9180-473f-b62d-d8cded7e1c10}</UniqueIdentifier>
+      <UniqueIdentifier>{47e1325b-9ab2-5239-9ef0-d3eb4ad91f0b}</UniqueIdentifier>
     </Filter>
     <Filter Include="inc\API\Interfaces">
-      <UniqueIdentifier>{3c730cb9-7076-478d-ba0d-17c70d3edf1c}</UniqueIdentifier>
+      <UniqueIdentifier>{ee1e78a7-cf0a-50d7-8b15-4200b99dd8af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\API\Structs">
+      <UniqueIdentifier>{079c5293-dd68-586f-bc21-c98b7bda8928}</UniqueIdentifier>
     </Filter>
     <Filter Include="inc\API\Utils">
-      <UniqueIdentifier>{df8d53b4-c833-43d6-8d08-9c33950e529e}</UniqueIdentifier>
+      <UniqueIdentifier>{cea4b665-278b-5d80-a4f6-d8e8a3d819a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Structs">
+      <UniqueIdentifier>{8012d440-1acf-5257-9820-81083fe3c5ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="inc\Utils">
+      <UniqueIdentifier>{32036f84-295f-538e-86a7-eee96fca65d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{e8c0c68c-dc31-5f02-9771-da353fda984f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Utils">
+      <UniqueIdentifier>{928e0cc6-1f44-5d7e-8cb1-d58a63666ca9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="inc\GameService.h">
-      <Filter>inc</Filter>
+    <ClInclude Include="inc\API\Enums\Direction.h">
+      <Filter>inc\API\Enums</Filter>
     </ClInclude>
-    <ClInclude Include="inc\Utils\Constants.h">
-      <Filter>inc\Utils</Filter>
+    <ClInclude Include="inc\API\Enums\EnemyType.h">
+      <Filter>inc\API\Enums</Filter>
     </ClInclude>
-    <ClInclude Include="inc\Structs\EnemyConfig.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\EnemyState.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\LevelConfig.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\PlayerState.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\PowerUpPickup.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\ProjectileState.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Utils\EnemyUtils.h">
-      <Filter>inc\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\GameConfigFactory.h">
-      <Filter>inc\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Enums\EnemyType.h">
-      <Filter>inc\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Enums\EventType.h">
-      <Filter>inc\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Enums\PowerUpType.h">
-      <Filter>inc\Enums</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Utils\PlayerUtils.h">
-      <Filter>inc\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\Structs\UFOState.h">
-      <Filter>inc\Structs</Filter>
-    </ClInclude>
-    <ClInclude Include="inc\GameServiceFactory.h">
-      <Filter>inc</Filter>
+    <ClInclude Include="inc\API\Enums\EventType.h">
+      <Filter>inc\API\Enums</Filter>
     </ClInclude>
     <ClInclude Include="inc\API\Enums\GameState.h">
+      <Filter>inc\API\Enums</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\API\Enums\PowerUpType.h">
       <Filter>inc\API\Enums</Filter>
     </ClInclude>
     <ClInclude Include="inc\API\Interfaces\IGameEventObserver.h">
       <Filter>inc\API\Interfaces</Filter>
     </ClInclude>
+    <ClInclude Include="inc\API\Interfaces\IGameEventSource.h">
+      <Filter>inc\API\Interfaces</Filter>
+    </ClInclude>
     <ClInclude Include="inc\API\Interfaces\IGameService.h">
       <Filter>inc\API\Interfaces</Filter>
     </ClInclude>
-    <ClInclude Include="inc\API\Structs\GameConfig.h">
+    <ClInclude Include="inc\API\Structs\BossState.h">
       <Filter>inc\API\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\API\Structs\GameEntities.h">
+    <ClInclude Include="inc\API\Structs\EnemyState.h">
       <Filter>inc\API\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\API\Structs\GameProgress.h">
+    <ClInclude Include="inc\API\Structs\PlayerState.h">
+      <Filter>inc\API\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\API\Structs\PowerUpPickup.h">
+      <Filter>inc\API\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\API\Structs\ProjectileState.h">
+      <Filter>inc\API\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\API\Structs\UFOState.h">
       <Filter>inc\API\Structs</Filter>
     </ClInclude>
     <ClInclude Include="inc\API\Structs\Vector2.h">
       <Filter>inc\API\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\API\Enums\Direction.h">
-      <Filter>inc\API\Enums</Filter>
+    <ClInclude Include="inc\API\Structs\WallState.h">
+      <Filter>inc\API\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\Structs\BossState.h">
+    <ClInclude Include="inc\API\Utils\GameConstants.h">
+      <Filter>inc\API\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\framework.h">
+      <Filter>inc</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\GameService.h">
+      <Filter>inc</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\GameServiceFactory.h">
+      <Filter>inc</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\pch.h">
+      <Filter>inc</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Structs\ActivePowerUp.h">
       <Filter>inc\Structs</Filter>
     </ClInclude>
     <ClInclude Include="inc\Structs\Bounds.h">
       <Filter>inc\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\Structs\ActivePowerUp.h">
+    <ClInclude Include="inc\Structs\EnemyConfig.h">
       <Filter>inc\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\Structs\WallState.h">
+    <ClInclude Include="inc\Structs\GameConfig.h">
       <Filter>inc\Structs</Filter>
     </ClInclude>
-    <ClInclude Include="inc\API\Utils\GameConstants.h">
-      <Filter>inc\API\Utils</Filter>
+    <ClInclude Include="inc\Structs\GameEntities.h">
+      <Filter>inc\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Structs\GameProgress.h">
+      <Filter>inc\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Structs\LevelConfig.h">
+      <Filter>inc\Structs</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Utils\Constants.h">
+      <Filter>inc\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Utils\EnemyUtils.h">
+      <Filter>inc\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Utils\GameConfigFactory.h">
+      <Filter>inc\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Utils\ProjectileUtils.h">
+      <Filter>inc\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="inc\Utils\WallUtils.h">
+      <Filter>inc\Utils</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Utils\GameConfigFactory.cpp">
-      <Filter>src\Utils</Filter>
-    </ClCompile>
     <ClCompile Include="src\GameService.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GameServiceFactory.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\pch.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\Utils\PlayerUtils.cpp">
-      <Filter>src\Utils</Filter>
-    </ClCompile>
     <ClCompile Include="src\Utils\EnemyUtils.cpp">
       <Filter>src\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="src\GameServiceFactory.cpp">
-      <Filter>src</Filter>
+    <ClCompile Include="src\Utils\GameConfigFactory.cpp">
+      <Filter>src\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Utils\ProjectileUtils.cpp">
+      <Filter>src\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Utils\WallUtils.cpp">
+      <Filter>src\Utils</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

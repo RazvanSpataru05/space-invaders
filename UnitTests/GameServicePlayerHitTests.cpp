@@ -54,15 +54,15 @@ TEST_F(GameServicePlayerHitTests, PlayerReappearsAtSpawnAfterRespawnTime)
 {
 	Start();
 	for (int i = 0; i < 4; ++i) service->MovePlayer(GameLogic::Direction::RIGHT);
-	ASSERT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x + 16.0f);
+	ASSERT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x + 16.0f);
 	WaitForHit();
 
-	service->Update(config.playerRespawnTimer);
+	service->Update(config.playerRespawnDelay);
 
 	const auto player = service->GetPlayerState();
 	EXPECT_TRUE(player.isVisible);
-	EXPECT_FLOAT_EQ(player.position.x, C::PLAYER_SPAWN_POSITION.x);
-	EXPECT_FLOAT_EQ(player.position.y, C::PLAYER_SPAWN_POSITION.y);
+	EXPECT_FLOAT_EQ(player.position.x, Constants::PLAYER_SPAWN_POSITION.x);
+	EXPECT_FLOAT_EQ(player.position.y, Constants::PLAYER_SPAWN_POSITION.y);
 }
 
 TEST_F(GameServicePlayerHitTests, LosingTheLastLifeEndsTheGame)

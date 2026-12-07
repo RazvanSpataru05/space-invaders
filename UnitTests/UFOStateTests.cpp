@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/UFOState.h"
+#include "API/Structs/UFOState.h"
 #include "Utils/Constants.h"
 
 #include <array>
@@ -29,14 +29,14 @@ TEST_F(UFOStateTests, ScoreTableMatchesGameRules)
 		50, 150, 100, 50
 	};
 
-	EXPECT_EQ(ufo.scores, expected);
+	EXPECT_EQ(Constants::UFO_SCORES, expected);
 }
 
 TEST_F(UFOStateTests, ScoreTableContainsOnlyAllowedValues)
 {
-	for (size_t i = 0; i < ufo.scores.size(); ++i)
+	for (size_t i = 0; i < Constants::UFO_SCORES.size(); ++i)
 	{
-		const uint16_t score = ufo.scores[i];
+		const uint16_t score = Constants::UFO_SCORES[i];
 
 		EXPECT_TRUE(score == 50u || score == 100u || score == 150u || score == 300u)
 			<< "Unexpected score " << score << " at index " << i;

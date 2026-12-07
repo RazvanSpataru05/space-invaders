@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "API/Structs/GameProgress.h"
+#include "Structs/GameProgress.h"
 #include "Utils/Constants.h"
 
 namespace Constants = GameLogic::Utils::Constants;
@@ -12,7 +12,7 @@ protected:
 	void SetUp() override
 	{
 		config.enemyMovementSpeed = 60.0f;
-		config.enemyDropDistance = 150.0f;
+		config.enemyDropSpeed = 150.0f;
 	}
 
 	static void MakeDirty(GameLogic::GameProgress& progress)
@@ -26,7 +26,7 @@ protected:
 		progress.playerRespawnTimer = 1.5f;
 		progress.enemyDirection = -1.0f;
 		progress.baseEnemySpeed = 999.0f;
-		progress.dropDistance = 888.0f;
+		progress.enemyDropSpeed = 888.0f;
 		progress.fireRateMultiplier = 2.0f;
 		progress.bossDefeated = true;
 		progress.ufoApproaching = true;
@@ -41,7 +41,7 @@ TEST_F(GameProgressTests, ConstructorTakesEnemySpeedAndDropDistanceFromConfig)
 	const GameLogic::GameProgress progress{ config };
 
 	EXPECT_FLOAT_EQ(progress.baseEnemySpeed, 60.0f);
-	EXPECT_FLOAT_EQ(progress.dropDistance, 150.0f);
+	EXPECT_FLOAT_EQ(progress.enemyDropSpeed, 150.0f);
 }
 
 TEST_F(GameProgressTests, ConstructorSetsInitialEnemyDirection)
@@ -112,7 +112,7 @@ TEST_F(GameProgressTests, ResetRestoresMovementValues)
 
 	EXPECT_FLOAT_EQ(progress.enemyDirection, Constants::INITIAL_ENEMY_DIRECTION);
 	EXPECT_FLOAT_EQ(progress.baseEnemySpeed, 60.0f);
-	EXPECT_FLOAT_EQ(progress.dropDistance, 150.0f);
+	EXPECT_FLOAT_EQ(progress.enemyDropSpeed, 150.0f);
 }
 
 TEST_F(GameProgressTests, ResetClearsCountersAndTimers)
@@ -160,10 +160,10 @@ TEST_F(GameProgressTests, ResetUsesValuesFromGameConfig)
 	GameLogic::GameProgress progress{ config };
 	GameLogic::GameConfig otherConfig = config;
 	otherConfig.enemyMovementSpeed = 90.0f;
-	otherConfig.enemyDropDistance = 40.0f;
+	otherConfig.enemyDropSpeed = 40.0f;
 
 	progress.Reset(otherConfig);
 
 	EXPECT_FLOAT_EQ(progress.baseEnemySpeed, 90.0f);
-	EXPECT_FLOAT_EQ(progress.dropDistance, 40.0f);
+	EXPECT_FLOAT_EQ(progress.enemyDropSpeed, 40.0f);
 }

@@ -1,84 +1,78 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="pch.cpp" />
-    <ClCompile Include="Vector2Tests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerStateTests.cpp">
+    <Filter Include="StructTests">
+      <UniqueIdentifier>{827e8901-d35c-54e8-9f26-81ef1cc016a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UtilsTests">
+      <UniqueIdentifier>{1cf3a6ec-3767-538c-85c1-d81bd4dd1de7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UtilsTests\Enemy">
+      <UniqueIdentifier>{bb7482f6-42b0-52a1-a4e6-f2556a190015}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UtilsTests\Projectile">
+      <UniqueIdentifier>{79c5900f-c76f-5599-9dd8-69f60692ec90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UtilsTests\Wall">
+      <UniqueIdentifier>{7af65b2b-a875-5651-ba44-35f274df2ab9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameServiceTests">
+      <UniqueIdentifier>{97c1ad08-8585-50c6-8cb4-3649cb8ac5f2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GameServiceFixture.h">
+      <Filter>GameServiceTests</Filter>
+    </ClInclude>
+    <ClInclude Include="LevelFilesFixture.h">
+      <Filter>GameServiceTests</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ActivePowerUpTests.cpp">
       <Filter>StructTests</Filter>
     </ClCompile>
     <ClCompile Include="BossStateTests.cpp">
       <Filter>StructTests</Filter>
     </ClCompile>
-    <ClCompile Include="UFOStateTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="WallStateTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="GameProgressTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="GameEntitiesTests.cpp">
+    <ClCompile Include="BoundsProjectileTests.cpp">
       <Filter>StructTests</Filter>
     </ClCompile>
     <ClCompile Include="BoundsTests.cpp">
       <Filter>StructTests</Filter>
     </ClCompile>
-    <ClCompile Include="BoundsProjectileTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyStateTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="ProjectileStateTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="PowerUpPickupTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="ActivePowerUpTests.cpp">
-      <Filter>StructTests</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyHealthTests.cpp">
+    <ClCompile Include="EnemyCheckEdgeTests.cpp">
       <Filter>UtilsTests\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="EnemyCheckEdgeTests.cpp">
+    <ClCompile Include="EnemyHealthTests.cpp">
       <Filter>UtilsTests\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="EnemyMovementTests.cpp">
       <Filter>UtilsTests\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="GetUniformEnemyDistributionTests.cpp">
+    <ClCompile Include="EnemyStateTests.cpp">
       <Filter>UtilsTests\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="IsValidIndex.cpp">
-      <Filter>UtilsTests\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="AABBCollisionTests.cpp">
-      <Filter>UtilsTests\Enemy</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerUtilsTests.cpp">
-      <Filter>UtilsTests\Player</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="GameServicePowerUpTests.cpp">
+    <ClCompile Include="GameConfigFactoryTests.cpp">
       <Filter>GameServiceTests</Filter>
+    </ClCompile>
+    <ClCompile Include="GameEntitiesTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="GameProgressTests.cpp">
+      <Filter>StructTests</Filter>
     </ClCompile>
     <ClCompile Include="GameServiceBossTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
-    <ClCompile Include="GameServiceUfoTests.cpp">
+    <ClCompile Include="GameServiceEnemyTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
-    <ClCompile Include="GameServiceObserverTests.cpp">
+    <ClCompile Include="GameServiceFactoryTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
-    <ClCompile Include="GameServiceShootTests.cpp">
-      <Filter>GameServiceTests</Filter>
-    </ClCompile>
-    <ClCompile Include="GameServiceWallTests.cpp">
+    <ClCompile Include="GameServiceFlowTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
     <ClCompile Include="GameServiceLevelTests.cpp">
@@ -87,37 +81,56 @@
     <ClCompile Include="GameServiceMovementTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
-    <ClCompile Include="GameServiceEnemyTests.cpp">
+    <ClCompile Include="GameServiceObserverTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
     <ClCompile Include="GameServicePlayerHitTests.cpp">
       <Filter>GameServiceTests</Filter>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\lib\native\src\gtest\gtest-all.cc" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)..\..\lib\native\src\gmock\gmock-all.cc" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="pch.h" />
-    <ClInclude Include="GameServiceFixture.h">
+    <ClCompile Include="GameServicePowerUpTests.cpp">
       <Filter>GameServiceTests</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <Filter Include="StructTests">
-      <UniqueIdentifier>{719f67b7-913e-4247-897b-e5f9c2252bc1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="UtilsTests">
-      <UniqueIdentifier>{16f6db13-4c76-40e0-a76b-623e927350df}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="UtilsTests\Enemy">
-      <UniqueIdentifier>{cd530256-e4c1-44ab-a8fc-a17cf41b7348}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="UtilsTests\Player">
-      <UniqueIdentifier>{7e3ea5ab-69a2-4ebb-96a2-9c87e00cb928}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="GameServiceTests">
-      <UniqueIdentifier>{ac434e7a-d9f0-46bb-b004-84378a0389f5}</UniqueIdentifier>
-    </Filter>
+    </ClCompile>
+    <ClCompile Include="GameServiceShootTests.cpp">
+      <Filter>GameServiceTests</Filter>
+    </ClCompile>
+    <ClCompile Include="GameServiceUfoTests.cpp">
+      <Filter>GameServiceTests</Filter>
+    </ClCompile>
+    <ClCompile Include="GameServiceWallTests.cpp">
+      <Filter>GameServiceTests</Filter>
+    </ClCompile>
+    <ClCompile Include="GetUniformEnemyDistributionTests.cpp">
+      <Filter>UtilsTests\Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="IsValidIndexTests.cpp">
+      <Filter>UtilsTests\Wall</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="PlayerStateTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="PowerUpPickupTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectileStateTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="ProjectileUtilsTests.cpp">
+      <Filter>UtilsTests\Projectile</Filter>
+    </ClCompile>
+    <ClCompile Include="UFOStateTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="Vector2Tests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="WallStateTests.cpp">
+      <Filter>StructTests</Filter>
+    </ClCompile>
+    <ClCompile Include="WallUtilsTests.cpp">
+      <Filter>UtilsTests\Wall</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

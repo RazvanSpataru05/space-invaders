@@ -17,30 +17,14 @@ namespace GameLogic::Utils
 
 	void UpdateEnemyVerticalPosition(EnemyState& enemy, const GameProgress& progress, float dt)
 	{
-		enemy.position.y += (progress.dropDistance * dt);
+		enemy.position.y += (progress.enemyDropSpeed * dt);
 	}
 
 	std::optional<std::uniform_int_distribution<size_t>> GetUniformEnemyDistribution(int max)
 	{
 		if (max == 0) return std::nullopt;
 
-		return std::uniform_int_distribution<size_t>(std::max(0, max - Constants::TWO_ROWS_COUNT), max - 1);
+		return std::uniform_int_distribution<size_t>(std::max(0, max - Constants::BOTTOM_ROWS_ENEMY_COUNT), max - 1);
 	}
 
-	bool AABBCollision(float xStartObj, float xEndObj, float yStartObj,
-		float yEndObj, float xProj, float yProj)
-	{
-		return xStartObj < xProj + Constants::PROJECTILE_WIDTH
-				&& xEndObj > xProj
-				&& yStartObj < yProj + Constants::PROJECTILE_HEIGHT
-				&& yEndObj > yProj;
-	}
-
-	bool IsValidIndex(size_t row, size_t col, size_t rowCount, size_t colCount)
-	{
-		return row >= 0
-			&& row < rowCount
-			&& col >= 0
-			&& col < colCount;
-	}
 }

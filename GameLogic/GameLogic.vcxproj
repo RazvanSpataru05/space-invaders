@@ -156,39 +156,42 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="inc\API\Enums\Direction.h" />
+    <ClInclude Include="inc\API\Enums\EnemyType.h" />
+    <ClInclude Include="inc\API\Enums\EventType.h" />
     <ClInclude Include="inc\API\Enums\GameState.h" />
+    <ClInclude Include="inc\API\Enums\PowerUpType.h" />
     <ClInclude Include="inc\API\Interfaces\IGameEventObserver.h" />
+    <ClInclude Include="inc\API\Interfaces\IGameEventSource.h" />
     <ClInclude Include="inc\API\Interfaces\IGameService.h" />
-    <ClInclude Include="inc\API\Structs\GameConfig.h" />
-    <ClInclude Include="inc\API\Structs\GameEntities.h" />
-    <ClInclude Include="inc\API\Structs\GameProgress.h" />
+    <ClInclude Include="inc\API\Structs\BossState.h" />
+    <ClInclude Include="inc\API\Structs\EnemyState.h" />
+    <ClInclude Include="inc\API\Structs\PlayerState.h" />
+    <ClInclude Include="inc\API\Structs\PowerUpPickup.h" />
+    <ClInclude Include="inc\API\Structs\ProjectileState.h" />
+    <ClInclude Include="inc\API\Structs\UFOState.h" />
     <ClInclude Include="inc\API\Structs\Vector2.h" />
+    <ClInclude Include="inc\API\Structs\WallState.h" />
     <ClInclude Include="inc\API\Utils\GameConstants.h" />
-    <ClInclude Include="inc\Enums\EnemyType.h" />
-    <ClInclude Include="inc\Enums\EventType.h" />
-    <ClInclude Include="inc\Enums\PowerUpType.h" />
-    <ClInclude Include="inc\GameConfigFactory.h" />
-    <ClInclude Include="inc\GameServiceFactory.h" />
+    <ClInclude Include="inc\framework.h" />
     <ClInclude Include="inc\GameService.h" />
+    <ClInclude Include="inc\GameServiceFactory.h" />
+    <ClInclude Include="inc\pch.h" />
     <ClInclude Include="inc\Structs\ActivePowerUp.h" />
-    <ClInclude Include="inc\Structs\BossState.h" />
-    <ClInclude Include="inc\Structs\EnemyConfig.h" />
-    <ClInclude Include="inc\Structs\EnemyState.h" />
-    <ClInclude Include="inc\Structs\LevelConfig.h" />
-    <ClInclude Include="inc\Structs\PlayerState.h" />
-    <ClInclude Include="inc\Structs\PowerUpPickup.h" />
-    <ClInclude Include="inc\Structs\ProjectileState.h" />
     <ClInclude Include="inc\Structs\Bounds.h" />
-    <ClInclude Include="inc\Structs\UFOState.h" />
-    <ClInclude Include="inc\Structs\WallState.h" />
+    <ClInclude Include="inc\Structs\EnemyConfig.h" />
+    <ClInclude Include="inc\Structs\GameConfig.h" />
+    <ClInclude Include="inc\Structs\GameEntities.h" />
+    <ClInclude Include="inc\Structs\GameProgress.h" />
+    <ClInclude Include="inc\Structs\LevelConfig.h" />
     <ClInclude Include="inc\Utils\Constants.h" />
     <ClInclude Include="inc\Utils\EnemyUtils.h" />
-    <ClInclude Include="inc\Utils\PlayerUtils.h" />
+    <ClInclude Include="inc\Utils\GameConfigFactory.h" />
+    <ClInclude Include="inc\Utils\ProjectileUtils.h" />
+    <ClInclude Include="inc\Utils\WallUtils.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\Utils\GameConfigFactory.cpp" />
-    <ClCompile Include="src\GameServiceFactory.cpp" />
     <ClCompile Include="src\GameService.cpp" />
+    <ClCompile Include="src\GameServiceFactory.cpp" />
     <ClCompile Include="src\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -196,9 +199,11 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="src\Utils\EnemyUtils.cpp" />
-    <ClCompile Include="src\Utils\PlayerUtils.cpp" />
+    <ClCompile Include="src\Utils\GameConfigFactory.cpp" />
+    <ClCompile Include="src\Utils\ProjectileUtils.cpp" />
+    <ClCompile Include="src\Utils\WallUtils.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-</Project>
+</Project>

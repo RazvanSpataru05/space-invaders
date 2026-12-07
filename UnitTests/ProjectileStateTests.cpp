@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Structs/ProjectileState.h"
+#include "API/Structs/ProjectileState.h"
 
 TEST(ProjectileStateTests, ConstructorSetsAllFields)
 {

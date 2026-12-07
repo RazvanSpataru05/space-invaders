@@ -2,6 +2,8 @@
 
 #include "Structs/LevelConfig.h"
 
+#include "API/Utils/GameConstants.h"
+
 #include <cstdint>
 #include <array>
 
@@ -9,24 +11,25 @@ namespace GameLogic
 {
 	struct GameConfig
 	{
-		std::array<LevelConfig, 3> levels{};
+		std::array<LevelConfig, Utils::Constants::LEVEL_COUNT> levels{};
 		float powerUpChance{};
 		float playerShootCooldown{};
 		float enemyShootCooldown{};
 		float startCooldown{};
 		float ufoSpawnCooldown{};
 		float powerUpDuration{};
-		float playerRespawnTimer{};
+		float playerRespawnDelay{};
 
 		float playerMovementSpeed{};
 		float projectileSpeed{};
 		float ufoMovementSpeed{};
 		float enemyMovementSpeed{};
 		float bossMovementSpeed{};
-		float enemyDropDistance{};
+		float enemyDropSpeed{};
 		
-		float bossDropDistance{};
-		float powerUpDropDistance{};
+		float bossEntrySpeed{};		// speed of the boss while it descends into place
+		float bossDropDistance{};	// how far the boss drops when it hits a screen edge
+		float powerUpFallSpeed{};
 		
 		size_t countUFOSpawn{};
 

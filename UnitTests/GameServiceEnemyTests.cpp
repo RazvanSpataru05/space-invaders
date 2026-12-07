@@ -84,13 +84,13 @@ TEST_F(GameServiceEnemyTests, NothingHappensAfterTheLevelIsCompleted)
 	ShootNow();
 	service->MovePlayer(GameLogic::Direction::RIGHT);
 
-	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, C::PLAYER_SPAWN_POSITION.x);
+	EXPECT_FLOAT_EQ(service->GetPlayerState().position.x, Constants::PLAYER_SPAWN_POSITION.x);
 }
 
 TEST_F(GameServiceEnemyTests, EnemiesTurnAroundAndDropAtTheRightEdge)
 {
 	config.enemyMovementSpeed = 600.0f;
-	config.enemyDropDistance = 100.0f;
+	config.enemyDropSpeed = 100.0f;
 	AddEnemy(870.0f, 100.0f, 150);
 	Start();
 
@@ -116,7 +116,7 @@ TEST_F(GameServiceEnemyTests, NormalEnemyFiresOneProjectileBelowItsCentre)
 
 	const auto projectiles = service->GetEnemyProjectilesState();
 	ASSERT_EQ(projectiles.size(), 1u);
-	EXPECT_FLOAT_EQ(projectiles[0].position.x, 100.0f + C::SHIP_WIDTH * 0.5f);
+	EXPECT_FLOAT_EQ(projectiles[0].position.x, 100.0f + Constants::SHIP_WIDTH * 0.5f);
 	EXPECT_FLOAT_EQ(projectiles[0].velocity, 400.0f);
 	EXPECT_EQ(projectiles[0].damage, 1u);
 }
@@ -132,9 +132,9 @@ TEST_F(GameServiceEnemyTests, ShooterEnemyFiresThreeProjectiles)
 
 	const auto projectiles = service->GetEnemyProjectilesState();
 	ASSERT_EQ(projectiles.size(), 3u);
-	EXPECT_FLOAT_EQ(projectiles[0].position.x, 100.0f + C::SHIP_WIDTH * 0.5f);
+	EXPECT_FLOAT_EQ(projectiles[0].position.x, 100.0f + Constants::SHIP_WIDTH * 0.5f);
 	EXPECT_FLOAT_EQ(projectiles[1].position.x, 100.0f);
-	EXPECT_FLOAT_EQ(projectiles[2].position.x, 100.0f + C::SHIP_WIDTH);
+	EXPECT_FLOAT_EQ(projectiles[2].position.x, 100.0f + Constants::SHIP_WIDTH);
 }
 
 TEST_F(GameServiceEnemyTests, EnemiesDoNotFireMoreThanTheProjectileLimit)
@@ -151,7 +151,7 @@ TEST_F(GameServiceEnemyTests, EnemiesDoNotFireMoreThanTheProjectileLimit)
 
 TEST_F(GameServiceEnemyTests, TouchingAnEnemyCostsALife)
 {
-	AddEnemy(C::PLAYER_SPAWN_POSITION.x, C::PLAYER_SPAWN_POSITION.y, 150);
+	AddEnemy(Constants::PLAYER_SPAWN_POSITION.x, Constants::PLAYER_SPAWN_POSITION.y, 150);
 	Start();
 	EXPECT_CALL(observer, OnGameEvent(EventType::PLAYER_HIT)).Times(1);
 

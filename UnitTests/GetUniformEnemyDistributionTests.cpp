@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Utils/EnemyUtils.h"
 
-namespace Components = GameLogic::Utils::Constants;
+namespace Constants = GameLogic::Utils::Constants;
 namespace Utils = GameLogic::Utils;
 
 TEST(GetUniformEnemyDistributionTests, ReturnsNothingWhenThereAreNoEnemies)
@@ -20,11 +20,11 @@ TEST(GetUniformEnemyDistributionTests, CoversLastTwoRowsWhenManyEnemies)
 
 TEST(GetUniformEnemyDistributionTests, CoversAllEnemiesWhenExactlyTwoRowsRemain)
 {
-	const auto distribution = Utils::GetUniformEnemyDistribution(Components::TWO_ROWS_COUNT);
+	const auto distribution = Utils::GetUniformEnemyDistribution(Constants::BOTTOM_ROWS_ENEMY_COUNT);
 
 	ASSERT_TRUE(distribution.has_value());
 	EXPECT_EQ(distribution->a(), 0u);
-	EXPECT_EQ(distribution->b(), static_cast<size_t>(Components::TWO_ROWS_COUNT - 1));
+	EXPECT_EQ(distribution->b(), static_cast<size_t>(Constants::BOTTOM_ROWS_ENEMY_COUNT - 1));
 }
 
 TEST(GetUniformEnemyDistributionTests, StartsAtZeroWhenFewerThanTwoRowsRemain)

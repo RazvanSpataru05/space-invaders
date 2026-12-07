@@ -13,7 +13,7 @@ TEST_F(GameServiceWallTests, EnemyProjectileDestroysTheWallCellItHitsAndItsNeigh
 	Run(3);
 
 	const auto& cells = service->GetWallsState()[0].cells;
-	const auto cell = [&](size_t row, size_t col) { return cells[row * C::WALL_COLS + col]; };
+	const auto cell = [&](size_t row, size_t col) { return cells[row * Constants::WALL_COLS + col]; };
 	EXPECT_FALSE(cell(4, 10));
 	EXPECT_FALSE(cell(5, 10));
 	EXPECT_FALSE(cell(4, 9));
@@ -21,7 +21,7 @@ TEST_F(GameServiceWallTests, EnemyProjectileDestroysTheWallCellItHitsAndItsNeigh
 	EXPECT_TRUE(cell(3, 10));
 
 	size_t templateGaps = 0;
-	for (const auto line : C::WALL_TEMPLATE) templateGaps += std::count(line.begin(), line.end(), '.');
+	for (const auto line : Constants::WALL_TEMPLATE) templateGaps += std::count(line.begin(), line.end(), '.');
 	EXPECT_EQ(static_cast<size_t>(std::count(cells.begin(), cells.end(), false)), templateGaps + 4u);
 
 	EXPECT_EQ(service->GetPlayerState().livesCount, 3u);
@@ -36,7 +36,7 @@ TEST_F(GameServiceWallTests, StartingTheLevelAgainRepairsTheWalls)
 
 	service->StartLevel();
 
-	EXPECT_TRUE(service->GetWallsState()[0].cells[4 * C::WALL_COLS + 10]);
+	EXPECT_TRUE(service->GetWallsState()[0].cells[4 * Constants::WALL_COLS + 10]);
 }
 
 TEST_F(GameServiceWallTests, EnemyTouchingAWallDestroysTheCellsItCovers)
@@ -51,9 +51,9 @@ TEST_F(GameServiceWallTests, EnemyTouchingAWallDestroysTheCellsItCovers)
 	{
 		for (size_t col = 4; col < 12; ++col)
 		{
-			EXPECT_FALSE(cells[row * C::WALL_COLS + col]) << "row " << row << " col " << col;
+			EXPECT_FALSE(cells[row * Constants::WALL_COLS + col]) << "row " << row << " col " << col;
 		}
 	}
-	EXPECT_TRUE(cells[8 * C::WALL_COLS + 4]);
-	EXPECT_TRUE(cells[4 * C::WALL_COLS + 12]);
+	EXPECT_TRUE(cells[8 * Constants::WALL_COLS + 4]);
+	EXPECT_TRUE(cells[4 * Constants::WALL_COLS + 12]);
 }

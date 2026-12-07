@@ -1,9 +1,76 @@
 #include "pch.h"
 #include "Utils/GameConfigFactory.h"
 
+#include "Utils/EnemyUtils.h"
+
+#include "nlohmann/json.hpp"
+
+#include <format>
+#include <fstream>
+#include <stdexcept>
+#include <string>
+
 namespace GameLogic
 {
-	GameConfig CreateDefaultConfig()
+	namespace
+	{
+		using json = nlohmann::json;
+
+		EnemyType ParseEnemyType(const std::string& type)
+		{
+			if (type == "ARMORED")	return EnemyType::ARMORED;
+			if (type == "SHOOTER")	return EnemyType::SHOOTER;
+			return EnemyType::NORMAL;
+		}
+
+		LevelConfig LoadLevel(const std::filesystem::path& levelPath, const GameConfig& gameConfig)
+		{
+			std::ifstream levelFile(levelPath);
+
+			if (!levelFile.is_open())
+			{
+				throw std::runtime_error(std::format("Could not open {} file", levelPath.filename().string()));
+			}
+
+			json data;
+			try
+			{
+				data = json::parse(levelFile);
+			}
+			catch (const json::parse_error& e)
+			{
+				throw std::runtime_error(std::format("Parse error: {}", e.what()));
+			}
+
+			LevelConfig level{};
+			level.hasBoss = data["hasBoss"];
+
+			for (const auto& enemy : data["enemies"])
+			{
+				EnemyConfig enemyConfig;
+
+				enemyConfig.position.x = enemy["position"]["x"];
+				enemyConfig.position.y = enemy["position"]["y"];
+				enemyConfig.type = ParseEnemyType(enemy["type"]);
+				enemyConfig.health = Utils::GetEnemyHealth(enemyConfig.type, gameConfig);
+
+				level.enemies.emplace_back(enemyConfig);
+			}
+
+			return level;
+		}
+
+		void LoadLevels(GameConfig& gameConfig, const std::filesystem::path& levelsDirectory)
+		{
+			for (size_t i = 0; i < gameConfig.levels.size(); ++i)
+			{
+				const std::filesystem::path levelPath = levelsDirectory / std::format("level{}.json", i + 1);
+				gameConfig.levels[i] = LoadLevel(levelPath, gameConfig);
+			}
+		}
+	}
+
+	GameConfig CreateDefaultConfig(const std::filesystem::path& levelsDirectory)
 	{
 		GameConfig config;
 
@@ -14,7 +81,7 @@ namespace GameLogic
 		config.startCooldown = 2.0f;
 		config.ufoSpawnCooldown = 25.0f;
 		config.powerUpDuration = 10.0f;
-		config.playerRespawnTimer = 2.0f;
+		config.playerRespawnDelay = 2.0f;
 
 		config.countUFOSpawn = 8;
 
@@ -24,10 +91,11 @@ namespace GameLogic
 		config.ufoMovementSpeed = 100.0f;
 		config.enemyMovementSpeed = 60.0f;
 		config.bossMovementSpeed = 80.0f;
-		config.enemyDropDistance = 150.0f;
+		config.enemyDropSpeed = 150.0f;
 
+		config.bossEntrySpeed = 50.0f;
 		config.bossDropDistance = 50.0f;
-		config.powerUpDropDistance = 75.0f;
+		config.powerUpFallSpeed = 75.0f;
 
 		config.normalEnemyHealth = 150u;
 		config.armoredEnemyHealth = 300u;
@@ -44,7 +112,7 @@ namespace GameLogic
 		config.playerLivesCount = 3u;
 		config.enemyProjectileDamage = 1u;
 
-		LoadLevels(config);
+		LoadLevels(config, levelsDirectory);
 
 		return config;
 	}

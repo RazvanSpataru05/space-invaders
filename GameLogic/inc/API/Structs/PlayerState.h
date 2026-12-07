@@ -2,6 +2,8 @@
 
 #include "API/Structs/Vector2.h"
 
+#include <cstdint>
+
 namespace GameLogic
 {
 	struct PlayerState

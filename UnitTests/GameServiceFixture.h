@@ -8,8 +8,9 @@
 #include <functional>
 #include <memory>
 
-namespace C = GameLogic::Utils::Constants;
+namespace Constants = GameLogic::Utils::Constants;
 using GameLogic::EventType;
+using GameLogic::GameService;
 using ::testing::_;
 using ::testing::AnyNumber;
 using ::testing::InSequence;
@@ -39,13 +40,13 @@ protected:
 		config.playerLivesCount = 3u;
 		config.playerMovementSpeed = 4.0f;
 		config.playerShootCooldown = 0.2f;
-		config.playerRespawnTimer = 2.0f;
+		config.playerRespawnDelay = 2.0f;
 		config.projectileSpeed = 400.0f;
 		config.playerProjectileDamage = 50u;
 		config.enemyProjectileDamage = 1u;
 
 		config.enemyMovementSpeed = 0.0f;
-		config.enemyDropDistance = 0.0f;
+		config.enemyDropSpeed = 0.0f;
 		config.enemyShootCooldown = 1000.0f;
 		config.maxEnemyProjectileCount = 1u;
 
@@ -62,13 +63,14 @@ protected:
 
 		config.powerUpChance = 0.0f;
 		config.powerUpDuration = 10.0f;
-		config.powerUpDropDistance = 400.0f;
+		config.powerUpFallSpeed = 400.0f;
 		config.powerUpBonusScore = 1000u;
 
 		config.bossEnemyHealth = 50u;
 		config.bossScore = 3000u;
 		config.bossMovementSpeed = 0.0f;
-		config.bossDropDistance = 2050.0f;
+		config.bossEntrySpeed = 2050.0f;
+		config.bossDropDistance = 50.0f;
 
 		EXPECT_CALL(observer, OnGameEvent(_)).Times(AnyNumber());
 	}

@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Utils/EnemyUtils.h"
 
-namespace Components = GameLogic::Utils::Constants;
+namespace Constants = GameLogic::Utils::Constants;
 namespace Utils = GameLogic::Utils;
 
 class GetEnemyHealthTests : public ::testing::Test

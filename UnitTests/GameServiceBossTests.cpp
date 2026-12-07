@@ -26,7 +26,7 @@ TEST_F(GameServiceBossTests, BossAppearsInsteadOfCompletingTheLevel)
 	DestroyLastEnemy();
 
 	const auto& boss = service->GetBossState();
-	EXPECT_FLOAT_EQ(boss->position.x, C::BOSS_SPAWN_POSITION.x);
+	EXPECT_FLOAT_EQ(boss->position.x, Constants::BOSS_SPAWN_POSITION.x);
 	EXPECT_EQ(boss->health, 50);
 	EXPECT_FALSE(boss->isVisible);
 }
@@ -39,7 +39,7 @@ TEST_F(GameServiceBossTests, BossBecomesVisibleWhenItReachesItsPlace)
 	service->Update(kFrame);
 
 	EXPECT_TRUE(service->GetBossState()->isVisible);
-	EXPECT_FLOAT_EQ(service->GetBossState()->position.y, C::BOSS_DESIRED_LOCATION.y);
+	EXPECT_FLOAT_EQ(service->GetBossState()->position.y, Constants::BOSS_DESIRED_LOCATION.y);
 }
 
 TEST_F(GameServiceBossTests, PlayerCannotShootWhileBossIsArriving)
@@ -77,7 +77,7 @@ TEST_F(GameServiceBossTests, BossMovingPastTheRightEdgeTurnsAndDrops)
 
 	const auto& boss = service->GetBossState();
 	EXPECT_FLOAT_EQ(boss->position.x, 405.0f);
-	EXPECT_FLOAT_EQ(boss->position.y, C::BOSS_DESIRED_LOCATION.y + config.bossDropDistance);
+	EXPECT_FLOAT_EQ(boss->position.y, Constants::BOSS_DESIRED_LOCATION.y + config.bossDropDistance);
 }
 
 class GameServiceBossFightTests : public GameServiceBossTests
@@ -111,7 +111,7 @@ TEST_F(GameServiceBossFightTests, BossFiresOneProjectileFromItsCentre)
 
 	const auto projectiles = service->GetEnemyProjectilesState();
 	ASSERT_EQ(projectiles.size(), before + 1u);
-	EXPECT_FLOAT_EQ(projectiles.back().position.x, C::BOSS_DESIRED_LOCATION.x + C::BOSS_WIDTH * 0.5f);
+	EXPECT_FLOAT_EQ(projectiles.back().position.x, Constants::BOSS_DESIRED_LOCATION.x + Constants::BOSS_WIDTH * 0.5f);
 }
 
 TEST_F(GameServiceBossFightTests, BossDoesNotFireBeforeItIsVisible)
@@ -147,8 +147,8 @@ TEST_F(GameServiceBossFightTests, BossFiresThreeProjectilesBelowHalfHealth)
 	const auto projectiles = service->GetEnemyProjectilesState();
 	ASSERT_GE(projectiles.size(), 3u);
 	const size_t n = projectiles.size();
-	const float bossX = C::BOSS_DESIRED_LOCATION.x;
-	EXPECT_FLOAT_EQ(projectiles[n - 3].position.x, bossX + C::BOSS_WIDTH * 0.5f);
+	const float bossX = Constants::BOSS_DESIRED_LOCATION.x;
+	EXPECT_FLOAT_EQ(projectiles[n - 3].position.x, bossX + Constants::BOSS_WIDTH * 0.5f);
 	EXPECT_FLOAT_EQ(projectiles[n - 2].position.x, bossX);
-	EXPECT_FLOAT_EQ(projectiles[n - 1].position.x, bossX + C::BOSS_WIDTH);
+	EXPECT_FLOAT_EQ(projectiles[n - 1].position.x, bossX + Constants::BOSS_WIDTH);
 }

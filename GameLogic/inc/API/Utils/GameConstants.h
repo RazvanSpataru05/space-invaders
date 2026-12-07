@@ -27,4 +27,8 @@ namespace GameLogic::Utils::Constants
 	inline constexpr size_t LEVEL_COUNT{ 3 };
 	inline constexpr size_t ENEMY_TYPES{ 3 };
 	inline constexpr uint8_t POWER_UP_TYPES{ 4u };
+
+	// UFO events timing (see EventType::UFO_APPROACHING / UFO_LEAVING)
+	inline constexpr float UFO_WARNING_TIME{ 3.0f };
+	inline constexpr float UFO_LEAVING_DISTANCE{ 150.0f };
 }

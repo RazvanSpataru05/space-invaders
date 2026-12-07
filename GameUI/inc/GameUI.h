@@ -1,13 +1,9 @@
 #pragma once
 
-#include "Enums/EnemyType.h"
-#include "Enums/EventType.h"
+#include "API/Enums/EventType.h"
 
 #include "API/Interfaces/IGameEventObserver.h"
 #include "API/Interfaces/IGameService.h"
-
-#include "Structs/PlayerState.h"
-#include "Structs/EnemyState.h"
 
 #include "GameAudio.h"
 #include "MainMenuItem.h"
@@ -55,6 +51,7 @@ private:
 
     void ShowVerdict(ScreenType verdictScreen);
     void UpdateAudio(float deltaTime);
+    void ResumeGame();
     void StartSelectedGame();
 
 private:

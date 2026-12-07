@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Enums/EventType.h"
+#include "API/Enums/EventType.h"
 
 namespace GameLogic
 {

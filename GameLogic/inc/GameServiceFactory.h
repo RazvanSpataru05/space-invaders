@@ -2,16 +2,19 @@
 
 #include "API/Interfaces/IGameService.h"
 
-#include "GameService.h"
-
+#include <filesystem>
 #include <memory>
+#include <string_view>
 
-class GameServiceFactory
+namespace GameLogic
 {
-public:
-	static std::unique_ptr<GameLogic::IGameService> CreateGameService() noexcept;
+	class GameServiceFactory
+	{
+	public:
+		static constexpr std::string_view DEFAULT_LEVELS_DIRECTORY{ "Assets/Levels" };
 
-private:
-
-};
-
+		// Throws std::runtime_error if the level files cannot be loaded
+		[[nodiscard]] static std::unique_ptr<IGameService> CreateGameService(
+			const std::filesystem::path& levelsDirectory = DEFAULT_LEVELS_DIRECTORY);
+	};
+}

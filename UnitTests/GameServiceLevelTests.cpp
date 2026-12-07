@@ -28,7 +28,7 @@ TEST_F(GameServiceLevelTests, StartLevelUsesTheSelectedLevel)
 	AddEnemy(300.0f, 70.0f, 200, GameLogic::EnemyType::SHOOTER, 1);
 	service = std::make_unique<GameService>(config, 1u);
 
-	service->GetLevel() = 1;
+	ASSERT_TRUE(service->SelectLevel(1));
 	service->StartLevel();
 
 	ASSERT_EQ(EnemyCount(), 1u);
@@ -43,8 +43,8 @@ TEST_F(GameServiceLevelTests, StartLevelPlacesPlayerAtSpawnWithConfiguredLives)
 
 	const auto player = service->GetPlayerState();
 
-	EXPECT_FLOAT_EQ(player.position.x, C::PLAYER_SPAWN_POSITION.x);
-	EXPECT_FLOAT_EQ(player.position.y, C::PLAYER_SPAWN_POSITION.y);
+	EXPECT_FLOAT_EQ(player.position.x, Constants::PLAYER_SPAWN_POSITION.x);
+	EXPECT_FLOAT_EQ(player.position.y, Constants::PLAYER_SPAWN_POSITION.y);
 	EXPECT_EQ(player.livesCount, 4u);
 	EXPECT_TRUE(player.isVisible);
 }
@@ -68,19 +68,19 @@ TEST_F(GameServiceLevelTests, StartLevelBuildsWallsFromTemplate)
 	Start();
 
 	const auto walls = service->GetWallsState();
-	const float wallStep = C::WALL_COLS * C::CELL_SIZE + C::WALLS_GAP;
+	const float wallStep = Constants::WALL_COLS * Constants::CELL_SIZE + Constants::WALLS_GAP;
 
-	ASSERT_EQ(walls.size(), C::WALL_COUNT);
+	ASSERT_EQ(walls.size(), Constants::WALL_COUNT);
 	for (size_t w = 0; w < walls.size(); ++w)
 	{
-		EXPECT_FLOAT_EQ(walls[w].position.x, C::FIRST_WALL_POSITION.x + w * wallStep) << "wall " << w;
-		EXPECT_FLOAT_EQ(walls[w].position.y, C::FIRST_WALL_POSITION.y) << "wall " << w;
+		EXPECT_FLOAT_EQ(walls[w].position.x, Constants::FIRST_WALL_POSITION.x + w * wallStep) << "wall " << w;
+		EXPECT_FLOAT_EQ(walls[w].position.y, Constants::FIRST_WALL_POSITION.y) << "wall " << w;
 
-		for (size_t row = 0; row < C::WALL_ROWS; ++row)
+		for (size_t row = 0; row < Constants::WALL_ROWS; ++row)
 		{
-			for (size_t col = 0; col < C::WALL_COLS; ++col)
+			for (size_t col = 0; col < Constants::WALL_COLS; ++col)
 			{
-				EXPECT_EQ(walls[w].cells[row * C::WALL_COLS + col], C::WALL_TEMPLATE[row][col] == '#')
+				EXPECT_EQ(walls[w].cells[row * Constants::WALL_COLS + col], Constants::WALL_TEMPLATE[row][col] == '#')
 					<< "wall " << w << " row " << row << " col " << col;
 			}
 		}

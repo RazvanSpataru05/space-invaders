@@ -26,7 +26,10 @@ namespace
 	constexpr std::array<const char*, 2> kMainMenuLabels{ "PLAY", "EXIT" };
 
 	// Level selection
-	constexpr std::array<const char*, 3> kLevelLabels{ "1", "2", "3" };
+	const char* GetLevelLabel(size_t level)
+	{
+		return TextFormat("%d", static_cast<int>(level) + 1);
+	}
 
 	constexpr uint8_t kLevelLabelFontSize = 60;
 
@@ -49,11 +52,11 @@ namespace
 
 	constexpr std::array<const char*, 3> kPauseMenuLabels{ "RESUME", "RETRY", "MAIN MENU" };
 
-	std::vector<VerdictMenuItem> GetVerdictItems(bool isVictory, size_t level)
+	std::vector<VerdictMenuItem> GetVerdictItems(bool isVictory, bool hasNextLevel)
 	{
 		std::vector<VerdictMenuItem> items;
 
-		if (isVictory && level < 2)
+		if (isVictory && hasNextLevel)
 		{
 			items.emplace_back(VerdictMenuItem::NEXT_LEVEL);
 		}
@@ -565,12 +568,9 @@ void GameUI::UpdateAudio(float deltaTime)
 {
 	m_audio.SetUfoSirenPaused(m_currentScreen != ScreenType::GAMEPLAY);
 
-	if (const auto& ufo = m_gameService->GetUFOState(); ufo.has_value())
+	if (const auto distanceToExit = m_gameService->GetUFODistanceToExit())
 	{
-		const float x = ufo->position.x;
-		m_audio.SetUfoDistanceToExit(ufo->direction > 0.0f
-			? GameLogic::Utils::Constants::SCREEN_WIDTH - x
-			: x);
+		m_audio.SetUfoDistanceToExit(*distanceToExit);
 	}
 
 	m_audio.Update(deltaTime);
@@ -580,6 +580,12 @@ void GameUI::ShowVerdict(ScreenType verdictScreen)
 {
 	m_selectedVerdictOption = 0;
 	m_currentScreen = verdictScreen;
+}
+
+void GameUI::ResumeGame()
+{
+	m_gameService->Resume();
+	m_currentScreen = ScreenType::GAMEPLAY;
 }
 
 void GameUI::StartSelectedGame()
@@ -632,7 +638,7 @@ void GameUI::HandleMainMenuInput()
 		case MainMenuItem::PLAY:
 		{
 			m_currentScreen = ScreenType::LEVEL_SELECTION;
-			m_gameService->GetLevel() = 0;
+			m_gameService->SelectLevel(0);
 			break;
 		}
 		case MainMenuItem::EXIT: m_shouldExit = true; break;
@@ -644,12 +650,12 @@ void GameUI::HandleLevelSelectionInput()
 {
 	if (IsLeftPressed())
 	{
-		m_gameService->GetLevel() = StepSelection(m_gameService->GetLevel(), -1, kLevelLabels.size());
+		m_gameService->SelectLevel(StepSelection(m_gameService->GetLevel(), -1, Constants::LEVEL_COUNT));
 		m_audio.Play(SoundCue::MENU_MOVE);
 	}
 	if (IsRightPressed())
 	{
-		m_gameService->GetLevel() = StepSelection(m_gameService->GetLevel(), 1, kLevelLabels.size());
+		m_gameService->SelectLevel(StepSelection(m_gameService->GetLevel(), 1, Constants::LEVEL_COUNT));
 		m_audio.Play(SoundCue::MENU_MOVE);
 	}
 
@@ -668,7 +674,7 @@ void GameUI::HandleLevelSelectionInput()
 
 void GameUI::HandleVerdictInput()
 {
-	const auto items = GetVerdictItems(m_currentScreen == ScreenType::VICTORY, m_gameService->GetLevel());
+	const auto items = GetVerdictItems(m_currentScreen == ScreenType::VICTORY, m_gameService->HasNextLevel());
 
 	if (IsUpPressed())
 	{
@@ -687,7 +693,10 @@ void GameUI::HandleVerdictInput()
 
 		switch (items[static_cast<size_t>(m_selectedVerdictOption)])
 		{
-		case VerdictMenuItem::NEXT_LEVEL:	++m_gameService->GetLevel(); StartSelectedGame();     break;
+		case VerdictMenuItem::NEXT_LEVEL:
+			m_gameService->SelectLevel(m_gameService->GetLevel() + 1);
+			StartSelectedGame();
+			break;
 		case VerdictMenuItem::RETRY:        StartSelectedGame();								 break;
 		case VerdictMenuItem::MAIN_MENU:    m_currentScreen = ScreenType::MAIN_MENU;			 break;
 		}
@@ -700,6 +709,7 @@ void GameUI::HandleGameplayInput()
 	if (IsBackPressed())
 	{
 		m_selectedPauseOption = 0;
+		m_gameService->Pause();
 		m_currentScreen = ScreenType::PAUSED;
 		return;
 	}
@@ -735,7 +745,7 @@ void GameUI::HandlePauseInput()
 	// Esc toggles back into the game
 	if (IsBackPressed())
 	{
-		m_currentScreen = ScreenType::GAMEPLAY;
+		ResumeGame();
 		return;
 	}
 
@@ -745,7 +755,7 @@ void GameUI::HandlePauseInput()
 
 		switch (kPauseMenuItems[m_selectedPauseOption])
 		{
-		case PauseMenuItem::RESUME:     m_currentScreen = ScreenType::GAMEPLAY;  break;
+		case PauseMenuItem::RESUME:     ResumeGame();                            break;
 		case PauseMenuItem::RETRY:      StartSelectedGame();                     break;
 		case PauseMenuItem::MAIN_MENU:
 			m_audio.StopUfoSiren();
@@ -799,13 +809,13 @@ void GameUI::RenderLevelSelection() const
 	constexpr int boxGap = 60;
 	constexpr int boxY = 300;
 	constexpr float borderThickness = 4.0f;
-	constexpr int rowWidth = static_cast<int>(kLevelLabels.size()) * boxSize
-		+ static_cast<int>((kLevelLabels.size() - 1)) * boxGap;
+	constexpr int rowWidth = static_cast<int>(Constants::LEVEL_COUNT) * boxSize
+		+ static_cast<int>(Constants::LEVEL_COUNT - 1) * boxGap;
 	const int firstBoxX = (screenWidth - rowWidth) / 2;
 
-	for (size_t i = 0; i < kLevelLabels.size(); ++i)
+	for (size_t i = 0; i < Constants::LEVEL_COUNT; ++i)
 	{
-		const char* label = kLevelLabels[i];
+		const char* label = GetLevelLabel(i);
 		const int boxX = firstBoxX + static_cast<int>(i) * (boxSize + boxGap);
 		const bool isSelected = (i == m_gameService->GetLevel());
 
@@ -836,7 +846,7 @@ void GameUI::RenderGameplay()
 {
 	const auto player = m_gameService->GetPlayerState();
 
-	DrawHUD(m_gameService->GetScore(), kLevelLabels[m_gameService->GetLevel()], player.livesCount);
+	DrawHUD(m_gameService->GetScore(), GetLevelLabel(m_gameService->GetLevel()), player.livesCount);
 
 	if (m_gameService->GetPlayerState().isVisible) DrawSprite(g_playerSprite, player.position);
 
@@ -872,8 +882,8 @@ void GameUI::RenderPause()
 
 void GameUI::RenderGameOver() const
 {
-	const char* details = TextFormat("LEVEL %s", kLevelLabels[m_gameService->GetLevel()]);
-	const auto labels = GetVerdictLabels(GetVerdictItems(false, m_gameService->GetLevel()));
+	const char* details = TextFormat("LEVEL %d", static_cast<int>(m_gameService->GetLevel()) + 1);
+	const auto labels = GetVerdictLabels(GetVerdictItems(false, m_gameService->HasNextLevel()));
 
 	DrawVerdictScreen("GAME OVER", "THE INVADERS HAVE LANDED", details, m_gameService->GetScore(),
 		labels, m_selectedVerdictOption);
@@ -881,8 +891,8 @@ void GameUI::RenderGameOver() const
 
 void GameUI::RenderVictory() const
 {
-	const char* details = TextFormat("LEVEL %s", kLevelLabels[m_gameService->GetLevel()]);
-	const auto labels = GetVerdictLabels(GetVerdictItems(true, m_gameService->GetLevel()));
+	const char* details = TextFormat("LEVEL %d", static_cast<int>(m_gameService->GetLevel()) + 1);
+	const auto labels = GetVerdictLabels(GetVerdictItems(true, m_gameService->HasNextLevel()));
 
 	DrawVerdictScreen("VICTORY", "EARTH IS SAFE", details, m_gameService->GetScore(),
 		labels, m_selectedVerdictOption);

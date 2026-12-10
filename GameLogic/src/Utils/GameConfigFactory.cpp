@@ -23,7 +23,7 @@ namespace GameLogic
 			return EnemyType::NORMAL;
 		}
 
-		LevelConfig LoadLevel(const std::filesystem::path& levelPath, const GameConfig& gameConfig)
+		LevelConfig LoadLevel(const fs& levelPath, const GameConfig& gameConfig)
 		{
 			std::ifstream levelFile(levelPath);
 
@@ -60,17 +60,17 @@ namespace GameLogic
 			return level;
 		}
 
-		void LoadLevels(GameConfig& gameConfig, const std::filesystem::path& levelsDirectory)
+		void LoadLevels(GameConfig& gameConfig, const fs& levelsDirectory)
 		{
 			for (size_t i = 0; i < gameConfig.levels.size(); ++i)
 			{
-				const std::filesystem::path levelPath = levelsDirectory / std::format("level{}.json", i + 1);
+				const fs levelPath = levelsDirectory / std::format("level{}.json", i + 1);
 				gameConfig.levels[i] = LoadLevel(levelPath, gameConfig);
 			}
 		}
 	}
 
-	GameConfig CreateDefaultConfig(const std::filesystem::path& levelsDirectory)
+	GameConfig CreateDefaultConfig(const fs& levelsDirectory)
 	{
 		GameConfig config;
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Structs/EnemyConfig.h"
+#include "API/Structs/EnemyState.h"
 
 #include <cstdint>
 #include <vector>
@@ -9,7 +9,7 @@ namespace GameLogic
 {
 	struct LevelConfig
 	{
-		std::vector<EnemyConfig> enemies;
+		std::vector<EnemyState> enemies;
 		bool hasBoss{};
 	};
 }

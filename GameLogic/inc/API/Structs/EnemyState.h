@@ -14,6 +14,7 @@ namespace GameLogic
 		int16_t health{};
 		EnemyType type{};
 
+		EnemyState() = default;
 		EnemyState(Vector2 pos, int16_t h, EnemyType t) :
 			position{ pos }, health{ h }, type{ t }
 		{}

@@ -47,14 +47,14 @@ namespace GameLogic
 
 			for (const auto& enemy : data["enemies"])
 			{
-				EnemyConfig enemyConfig;
+				EnemyState enemyState;
 
-				enemyConfig.position.x = enemy["position"]["x"];
-				enemyConfig.position.y = enemy["position"]["y"];
-				enemyConfig.type = ParseEnemyType(enemy["type"]);
-				enemyConfig.health = Utils::GetEnemyHealth(enemyConfig.type, gameConfig);
+				enemyState.position.x = enemy["position"]["x"];
+				enemyState.position.y = enemy["position"]["y"];
+				enemyState.type = ParseEnemyType(enemy["type"]);
+				enemyState.health = Utils::GetEnemyHealth(enemyState.type, gameConfig);
 
-				level.enemies.emplace_back(enemyConfig);
+				level.enemies.emplace_back(enemyState);
 			}
 
 			return level;
